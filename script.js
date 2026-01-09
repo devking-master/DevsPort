@@ -115,6 +115,14 @@ const header = document.querySelector("header");
           tech: ["fab fa-react", "fab fa-css3-alt", "fas fa-fire"],
           link: "http://event-managment-ruby-ten.vercel.app",
         },
+
+        7: {
+          img: "./images/port.png",
+          title: "Sleek Portfolio",
+          desc: "A sleek and modern portfolio website built with HTML, Tailwind and JavaScript to showcase my work and skills.",
+          tech: ["fab fa-html5", "fab fa-css3-alt", "fab fa-js"],
+          link: "https://e-star-three.vercel.app/",
+        },
       };
 
       document.querySelectorAll(".open-modal").forEach((btn) => {
