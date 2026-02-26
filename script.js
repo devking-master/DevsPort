@@ -76,7 +76,7 @@ const header = document.querySelector("header");
           title: "E-commerce Website",
           desc: "A responsive full-stack online store built with React, Node, and MongoDB. Still in progress.",
           tech: ["fab fa-react", "fab fa-node-js", "fab fa-css3-alt"],
-          link: "https://buybytes.vercel.app/",
+          link: "https://luxe-vert.vercel.app/",
         },
         2: {
           img: "./images/Streaming Website.png",
@@ -122,6 +122,13 @@ const header = document.querySelector("header");
           desc: "A sleek and modern portfolio website built with HTML, Tailwind and JavaScript to showcase my work and skills.",
           tech: ["fab fa-html5", "fab fa-css3-alt", "fab fa-js"],
           link: "https://e-star-three.vercel.app/",
+        },
+        8: {
+          img: "./images/Mini-Mart.png",
+          title: "Mini Mart",
+          desc: "A Mini Mart web app built with React, Tailwind and Firebase that help users to buy and sell products.",
+          tech: ["fab fa-react", "fab fa-css3-alt", "fas fa-fire"],
+          link: "https://mini-mart-kappa.vercel.app/",
         },
       };
 
