@@ -393,22 +393,51 @@
 
         <div class="contact-content">
           <!-- Contact Form -->
-          <form class="contact-form">
-            <input type="text" name="name" placeholder="Your Name" required />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your Email"
+          <form id="contactForm" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="22e3d175-d132-4eb1-8f79-1db988571de8">
+            <input type="hidden" name="redirect" value="false">
+            <input type="hidden" name="from_name" value="Dev King's Portfolio">
+            <input type="hidden" name="subject" value="New Contact Form Submission">
+            <input type="hidden" name="to_email" value="oluwaseunabass267@gmail.com">
+            
+            <input 
+              type="text" 
+              name="name" 
+              placeholder="Your Name" 
               required
+              class="form-input"
             />
-            <input type="text" name="subject" placeholder="Subject" />
-            <textarea
-              name="message"
-              placeholder="Your Message"
-              rows="5"
+            
+            <input 
+              type="email" 
+              name="email" 
+              placeholder="Your Email" 
               required
+              class="form-input"
+            />
+            
+            <input 
+              type="text" 
+              name="phone" 
+              placeholder="Your Phone (Optional)"
+              class="form-input"
+            />
+            
+            <textarea 
+              name="message" 
+              placeholder="Your Message" 
+              required
+              class="form-textarea"
+              rows="5"
             ></textarea>
-            <button type="submit" class="btn">Send Message</button>
+            
+            <button type="submit" class="btn form-btn" id="submitBtn">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loader" style="display:none;">
+                <i class="fas fa-spinner fa-spin"></i>
+              </span>
+            </button>
+            <p id="formMessage" class="form-message"></p>
           </form>
 
           <!-- Contact Info -->

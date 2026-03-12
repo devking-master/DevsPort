@@ -181,3 +181,79 @@ const header = document.querySelector("header");
       window.addEventListener("scroll", () => {
         header.classList.toggle("scrolled", window.scrollY > 50);
       });
+
+      // Contact Form Handling with Web3Forms
+      const contactForm = document.getElementById("contactForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const formMessage = document.getElementById("formMessage");
+      const btnText = submitBtn.querySelector(".btn-text");
+      const btnLoader = submitBtn.querySelector(".btn-loader");
+
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        // Disable button and show loading state
+        submitBtn.disabled = true;
+        btnText.style.display = "none";
+        btnLoader.style.display = "inline-block";
+
+        // Remove previous messages
+        formMessage.className = "form-message";
+        formMessage.textContent = "";
+
+        try {
+          // Send form data to Web3Forms
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: new FormData(contactForm),
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            // Get form data for WhatsApp message
+            const formData = new FormData(contactForm);
+            const name = formData.get("name");
+            const email = formData.get("email");
+            const message = formData.get("message");
+
+            // Success message
+            formMessage.classList.add("success");
+            formMessage.innerHTML = `
+              ✓ Message sent successfully!<br>
+              <small>Email sent to oluwaseunabass267@gmail.com</small>
+            `;
+
+            // Reset form
+            contactForm.reset();
+
+            // Send WhatsApp notification after 1 second
+            setTimeout(() => {
+              const whatsappMessage = encodeURIComponent(
+                `Hi Dev King,\n\nI sent you a message through your portfolio:\n\nName: ${name}\nEmail: ${email}\n\nMessage: ${message}`
+              );
+              const whatsappUrl = `https://wa.me/2347079292865?text=${whatsappMessage}`;
+              window.open(whatsappUrl, "_blank");
+            }, 1000);
+
+            // Show success message for 7 seconds
+            setTimeout(() => {
+              formMessage.className = "form-message";
+              formMessage.textContent = "";
+            }, 7000);
+          } else {
+            throw new Error("Form submission failed");
+          }
+        } catch (error) {
+          // Error message
+          formMessage.classList.add("error");
+          formMessage.textContent =
+            "✗ Failed to send message. Please try again later.";
+          console.error("Form error:", error);
+        } finally {
+          // Re-enable button and hide loading state
+          submitBtn.disabled = false;
+          btnText.style.display = "inline";
+          btnLoader.style.display = "none";
+        }
+      });
